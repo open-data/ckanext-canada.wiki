@@ -1,1 +1,0 @@
-Welcome to the ckanext-canada wiki!
