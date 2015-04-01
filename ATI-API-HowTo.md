@@ -61,7 +61,7 @@ The “_id” field is generated internally, but all other fields should be prov
 The API you need to use is the CKAN Datastore “datastore_upsert” command:
 http://docs.ckan.org/en/latest/maintaining/datastore.html#ckanext.datastore.logic.action.datastore_upsert
 
-using curl:
+e.g. using curl to publish one record:
 
 ```bash
 curl http://registry.statcan.gc.ca/api/action/datastore_upsert \
