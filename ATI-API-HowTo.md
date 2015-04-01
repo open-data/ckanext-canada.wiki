@@ -16,7 +16,9 @@ For a complete list of resource IDs for ati-summaries we can query the API and u
 to format the output:
 
 ```bash
-curl http://registry.statcan.gc.ca/api/action/package_search -d '{"q": "type:ati-summaries"}' | jq '.result[][] | {org_title:.organization.title, resource_id:.resources[0].id}'
+curl http://registry.statcan.gc.ca/api/action/package_search \
+-H'Authorization:${API_KEY}' -d '{"q": "type:ati-summaries"}' \
+| jq '.result[][] | {org_title:.organization.title, resource_id:.resources[0].id}'
 ```
 
 Replace "ati-summaries" with "ati-none" above for the nothing-to-report resource IDs
@@ -28,7 +30,14 @@ http://docs.ckan.org/en/latest/maintaining/datastore.html#ckanext.datastore.logi
 
 To get the 10 latest ATI records with curl from the command line:
 ```bash
-curl http://registry.statcan.gc.ca/api/action/datastore_search -H'Authorization:${API_KEY}'  -d'{"resource_id": "eddf3b18-5dec-4eaa-a2e5-c95df52bdeab", "limit": 10, "sort": "year desc, month desc"}'
+curl http://registry.statcan.gc.ca/api/action/datastore_search \
+-H'Authorization:${API_KEY}' -d @- <<JSON
+{
+ "resource_id": "eddf3b18-5dec-4eaa-a2e5-c95df52bdeab",
+ "limit": 10,
+ "sort": "year desc, month desc"
+}
+JSON
 ```
 
 One of the records looks like:
@@ -55,7 +64,23 @@ http://docs.ckan.org/en/latest/maintaining/datastore.html#ckanext.datastore.logi
 using curl:
 
 ```bash
-curl http://registry.statcan.gc.ca/api/action/datastore_upsert -H'Authorization:$API_KEY' -d'{"resource_id": "eddf3b18-5dec-4eaa-a2e5-c95df52bdeab", "records":[{"disposition": "Disclosed in part / Communication partielle", "summary_fra": "Tous les documents", "month": 3, "request_number": "A-2015-00999", "summary_eng": "All records about everything", "year": 2015, "pages": 9}]}'
+curl http://registry.statcan.gc.ca/api/action/datastore_upsert \
+-H'Authorization:$API_KEY' -d @- <<JSON
+{
+ "resource_id": "eddf3b18-5dec-4eaa-a2e5-c95df52bdeab",
+ "records":[
+  {
+   "disposition": "Disclosed in part / Communication partielle",
+   "summary_fra": "Tous les documents",
+   "month": 3,
+   "request_number": "A-2015-00999",
+   "summary_eng": "All records about everything",
+   "year": 2015,
+   "pages": 9
+  }
+ ]
+}
+JSON
 ```
 
 “datastore_upsert” will automatically replace records with the same request number.
@@ -69,7 +94,15 @@ First verify that the record you would like to remove is present with “datasto
 e.g:
 
 ```bash
-curl http://registry.statcan.gc.ca/api/action/datastore_search -H'Authorization:$API_KEY' -d'{"resource_id": "eddf3b18-5dec-4eaa-a2e5-c95df52bdeab", "filters": {"request_number": "A-2015-00999"}}'
+curl http://registry.statcan.gc.ca/api/action/datastore_search \
+-H'Authorization:$API_KEY' -d @- <<JSON
+{
+ "resource_id": "eddf3b18-5dec-4eaa-a2e5-c95df52bdeab",
+ "filters": {
+  "request_number": "A-2015-00999"
+ }
+}
+JSON
 ```
 
 Then remove that record with the same parameter by using “datastore_delete” instead of “datastore_search”.
