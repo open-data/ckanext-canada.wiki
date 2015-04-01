@@ -53,4 +53,12 @@ ATI nothing to report records are similar but have only “year” and “month�
 
 ## Un-publishing records
 
-Be very careful with the “datastore_delete” command. Calling it without a filter will delete all the records from the table. Please test your filter condition with “datastore_search” before calling “datastore_delete”
+First verify that the record you would like to remove is present with “datastore_search”
+
+e.g:
+
+```bash
+curl http://registry.statcan.gc.ca/api/action/datastore_search -H'Authorization:$API_KEY' -d'{"resource_id": "eddf3b18-5dec-4eaa-a2e5-c95df52bdeab", "filters": {"request_number": "A-2015-00999"}}'
+```
+
+Then remove that record with the same parameter by using “datastore_delete” instead of “datastore_search”.
