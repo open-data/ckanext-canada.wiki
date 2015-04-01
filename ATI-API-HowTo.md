@@ -42,16 +42,16 @@ JSON
 
 One of the records looks like:
 ```json
-     {
-        "disposition": "Disclosed in part / Communication partielle",
-        "summary_fra": "Copies des rapports de vérification et d’évaluation du système de gestion de la sécurité des chemins de fer réglementés par le gouvernement fédéral du 1er janvier 2011 à aujourd’hui (10 septembre 2013).",
-        "month": 10,
-        "request_number": "A-2013-00516",
-        "summary_eng": "Copies of the Safety Management System Audit and Evaluation Reports of federally regulated railways, between January 1, 2011 to present (September 10, 2013).",
-        "year": 2014,
-        "_id": 2731,
-        "pages": 779
-      }
+{
+    "disposition": "Disclosed in part / Communication partielle",
+    "summary_fra": "Copies des rapports de vérification et d’évaluation du système de gestion de la sécurité des chemins de fer réglementés par le gouvernement fédéral du 1er janvier 2011 à aujourd’hui (10 septembre 2013).",
+    "month": 10,
+    "request_number": "A-2013-00516",
+    "summary_eng": "Copies of the Safety Management System Audit and Evaluation Reports of federally regulated railways, between January 1, 2011 to present (September 10, 2013).",
+    "year": 2014,
+    "_id": 2731,
+    "pages": 779
+}
 ```
 
 The “_id” field is generated internally, but all other fields should be provided when posting ATI summaries to “datastore_upsert”
