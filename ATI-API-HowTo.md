@@ -4,19 +4,27 @@ get your API key from the “My Account | My Profile”  page on the left-hand s
 
 ## Using the CKAN API
 
-The CKAN API is a JSON-RPC style, where you post a JSON object and receive another JSON object in response. Your API key is passed in the “Authorization” header.
+The CKAN API uses a JSON-RPC style, where you post a JSON object and receive another JSON object in response. Your API key is passed in the “Authorization” header.
 
-The API you need to use is the CKAN Datastore “datastore_upsert” command:
-http://docs.ckan.org/en/latest/maintaining/datastore.html#ckanext.datastore.logic.action.datastore_upsert
+## Resource IDs
 
 Resource IDs include:
 -	"eddf3b18-5dec-4eaa-a2e5-c95df52bdeab" for the Transport Canada ATI summaries
 -	"bd12f58e-ad20-466f-8bac-a0365de77352" for Transport Canada ATI nothing to report
 
-You can request the current records with “datastore_search”:
-http://docs.ckan.org/en/latest/maintaining/datastore.html#ckanext.datastore.logic.action.datastore_search
+For a complete list of resource IDs for ati-summaries we can query the API and use the "jq" tool
+to format the output:
+
+```bash
+curl http://registry.statcan.gc.ca/api/action/package_search -d '{"q": "type:ati-summaries"}' | jq '.result[][] | {org_title:.organization.title, resource_id:.resources[0].id}'
+```
+
+Replace "ati-summaries" with "ati-none" above for the nothing-to-report resource IDs
 
 ## Retrieving records
+
+You can request the current records with “datastore_search”:
+http://docs.ckan.org/en/latest/maintaining/datastore.html#ckanext.datastore.logic.action.datastore_search
 
 To get the 10 latest ATI records with curl from the command line:
 ```bash
@@ -40,6 +48,9 @@ One of the records looks like:
 The “_id” field is generated internally, but all other fields should be provided when posting ATI summaries to “datastore_upsert”
 
 ## Publishing Records
+
+The API you need to use is the CKAN Datastore “datastore_upsert” command:
+http://docs.ckan.org/en/latest/maintaining/datastore.html#ckanext.datastore.logic.action.datastore_upsert
 
 using curl:
 
