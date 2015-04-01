@@ -17,7 +17,7 @@ to format the output:
 
 ```bash
 curl http://registry.statcan.gc.ca/api/action/package_search \
--H'Authorization:${API_KEY}' -d '{"q": "type:ati-summaries"}' \
+-H"Authorization:${API_KEY}" -d '{"q": "type:ati-summaries"}' \
 | jq '.result[][] | {org_title:.organization.title, resource_id:.resources[0].id}'
 ```
 
@@ -31,7 +31,7 @@ http://docs.ckan.org/en/latest/maintaining/datastore.html#ckanext.datastore.logi
 To get the 10 latest ATI records with curl from the command line:
 ```bash
 curl http://registry.statcan.gc.ca/api/action/datastore_search \
--H'Authorization:${API_KEY}' -d @- <<JSON
+-H"Authorization:${API_KEY}" -d @- <<JSON
 {
  "resource_id": "eddf3b18-5dec-4eaa-a2e5-c95df52bdeab",
  "limit": 10,
@@ -65,7 +65,7 @@ e.g. using curl to publish one record:
 
 ```bash
 curl http://registry.statcan.gc.ca/api/action/datastore_upsert \
--H'Authorization:$API_KEY' -d @- <<JSON
+-H"Authorization:${API_KEY}" -d @- <<JSON
 {
  "resource_id": "eddf3b18-5dec-4eaa-a2e5-c95df52bdeab",
  "records":[
@@ -95,7 +95,7 @@ e.g:
 
 ```bash
 curl http://registry.statcan.gc.ca/api/action/datastore_search \
--H'Authorization:$API_KEY' -d @- <<JSON
+-H"Authorization:${API_KEY}" -d @- <<JSON
 {
  "resource_id": "eddf3b18-5dec-4eaa-a2e5-c95df52bdeab",
  "filters": {
@@ -111,7 +111,7 @@ Nothing to report records are removed by providing the year and month, e.g. with
 
 ```bash
 curl http://registry.statcan.gc.ca/api/action/datastore_search \
--H'Authorization:$API_KEY' -d @- <<JSON
+-H"Authorization:${API_KEY}" -d @- <<JSON
 {
  "resource_id": "bd12f58e-ad20-466f-8bac-a0365de77352",
  "filters": {
