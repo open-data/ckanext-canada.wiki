@@ -106,3 +106,18 @@ JSON
 ```
 
 Then remove that record with the same parameter by using “datastore_delete” instead of “datastore_search”.
+
+Nothing to report records are removed by providing the year and month, e.g. with datastore_search:
+
+```bash
+curl http://registry.statcan.gc.ca/api/action/datastore_search \
+-H'Authorization:$API_KEY' -d @- <<JSON
+{
+ "resource_id": "bd12f58e-ad20-466f-8bac-a0365de77352",
+ "filters": {
+  "year": 2015,
+  "month": 3
+ }
+}
+JSON
+```
