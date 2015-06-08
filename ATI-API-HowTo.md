@@ -17,7 +17,7 @@ to format the output:
 
 ```bash
 curl http://registry.statcan.gc.ca/api/action/package_search \
--H"Authorization:${API_KEY}" -d '{"q": "type:ati-summaries"}' \
+-d '{"q": "type:ati-summaries", "rows": 500}' \
 | jq '.result[][] | {org_title:.organization.title, resource_id:.resources[0].id}'
 ```
 
